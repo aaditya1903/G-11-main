@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend:
+    name: Backend (Maven, Java 17)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: GroupProject11
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Run tests
+        run: mvn -B test
+
+  frontend:
+    name: Frontend (Vite, lint + build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cw-frontend-typescript
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: cw-frontend-typescript/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
