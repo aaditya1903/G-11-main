@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import axios from "axios";
 import { useParams, useLocation, Link } from "react-router-dom";
 import { API_ENDPOINT } from "./config";
-import { List, ListItem, ListItemText, Alert } from "@mui/material";
+import { List, ListItem, ListItemButton, ListItemText, Alert } from "@mui/material";
 import { Outlet } from "react-router-dom";
 import { showError } from "./Error";
 
@@ -45,8 +45,10 @@ const StudentsPage = () => {
       {error && <Alert severity="error">{error}</Alert>}
       <List>
         {students.map((student) => (
-          <ListItem key={student.id} button component={Link} to={`${student.id}/results?professorId=${professorId}`}>
-            <ListItemText primary={`${student.firstName} ${student.lastName}`} secondary={student.email} />
+          <ListItem key={student.id} disablePadding>
+            <ListItemButton component={Link} to={`${student.id}/results?professorId=${professorId}`}>
+              <ListItemText primary={`${student.firstName} ${student.lastName}`} secondary={student.email} />
+            </ListItemButton>
           </ListItem>
         ))}
       </List>

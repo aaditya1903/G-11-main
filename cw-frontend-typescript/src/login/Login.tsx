@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import axios from "axios";
 import { API_ENDPOINT } from "../config";
@@ -31,7 +31,7 @@ const Login = () => {
       } else {
         navigate("/");
       }
-    } catch (error) {
+    } catch {
       alert("Invalid credentials");
     }
   };

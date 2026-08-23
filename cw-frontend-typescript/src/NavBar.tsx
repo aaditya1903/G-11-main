@@ -1,10 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
 
-interface Module {
-  code: string;
-  name: string;
-}
-
 const NavBar = () => {
   const navigate = useNavigate();
 

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import axios from "axios";
 import { useParams } from "react-router-dom";
 import { API_ENDPOINT } from "./config";
@@ -47,7 +47,7 @@ const StudentModuleAssessments = () => {
         const modules: Module[] = response.data;
         const specificModule = modules.find((mod) => mod.code === moduleCode);
         setModule(specificModule || null);
-      } catch (error: any) {
+      } catch (error: unknown) {
         showError(error, setError, "Error fetching enrolled modules.");
         console.error("Error fetching module:", error);
       }
@@ -72,7 +72,7 @@ const StudentModuleAssessments = () => {
         );
 
         setStudentAssessments(bestAssessments);
-      } catch (error: any) {
+      } catch (error: unknown) {
         showError(error, setError, "Error fetching student assessments.");
         console.error("Error fetching student assessments:", error);
       }

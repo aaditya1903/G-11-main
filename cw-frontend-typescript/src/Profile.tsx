@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import axios from "axios";
 import { API_ENDPOINT } from "./config";
 import { Alert, Button, TextField, Dialog, DialogActions, DialogContent, DialogTitle } from "@mui/material";
@@ -55,7 +55,7 @@ const Profile = () => {
       setAccount(editAccount);
       setIsEditing(false);
       setCredentialsDialogOpen(false);
-    } catch (error: any) {
+    } catch (error: unknown) {
       showError(error, setError, "Error updating account");
 
       console.error("Error updating account:", error);
@@ -102,10 +102,10 @@ const Profile = () => {
       sessionStorage.removeItem("studentId");
       sessionStorage.removeItem("professorId");
       window.location.href = "/login";
-    } catch (error: any) {
+    } catch (error: unknown) {
       try {
         showError(error, setError, "Error deleting account");
-      } catch (error) {
+      } catch {
         setError("Error deleting account");
       }
 

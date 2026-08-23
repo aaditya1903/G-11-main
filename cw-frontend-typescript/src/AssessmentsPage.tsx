@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import axios from "axios";
 import { useParams, useLocation, Link, Outlet } from "react-router-dom";
 import { API_ENDPOINT } from "./config";

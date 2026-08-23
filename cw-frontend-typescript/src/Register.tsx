@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { API_ENDPOINT } from "./config";
@@ -16,11 +16,10 @@ const Register = () => {
       await axios.post(`${API_ENDPOINT}/account/create`, { firstName, lastName, userName, email, password });
       alert("Account created successfully. Please log in.");
       navigate("/login");
-    } catch (error:any) {
-      try {
+    } catch (error: unknown) {
+      if (axios.isAxiosError(error) && error.response) {
         alert(error.response.data);
-      }
-      catch (error) {
+      } else {
         alert("Error creating account");
       }
     }

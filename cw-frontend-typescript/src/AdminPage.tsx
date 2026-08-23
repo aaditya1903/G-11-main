@@ -1,6 +1,5 @@
-import React from "react";
 import { Link, Outlet } from "react-router-dom";
-import { List, ListItem, ListItemText } from "@mui/material";
+import { List, ListItem, ListItemButton, ListItemText } from "@mui/material";
 
 const AdminPage = () => {
   return (
@@ -8,14 +7,20 @@ const AdminPage = () => {
         <h2>Welcome, Admin!</h2>
         <nav>
           <List>
-            <ListItem button component={Link} to="modules">
-              <ListItemText primary="Modules" />
+            <ListItem disablePadding>
+              <ListItemButton component={Link} to="modules">
+                <ListItemText primary="Modules" />
+              </ListItemButton>
             </ListItem>
-            <ListItem button component={Link} to="courses">
-              <ListItemText primary="Courses" />
+            <ListItem disablePadding>
+              <ListItemButton component={Link} to="courses">
+                <ListItemText primary="Courses" />
+              </ListItemButton>
             </ListItem>
-            <ListItem button component={Link} to="accounts">
-              <ListItemText primary="Accounts" />
+            <ListItem disablePadding>
+              <ListItemButton component={Link} to="accounts">
+                <ListItemText primary="Accounts" />
+              </ListItemButton>
             </ListItem>
           </List>
         </nav>
